@@ -3,7 +3,7 @@
 import { createStore } from './store.js';
 import { createAudio } from './audio.js';
 import { createSfx } from './sfx.js';
-import { GAMES, gameById, pointsFromRanking, drawGlyph, COLORS } from './games.js';
+import { GAMES, gameById, pointsFromRanking, drawGlyph, COLORS, PLAYER_COLORS } from './games.js';
 import { $, $$, el, openOverlay, closeOverlay, topOverlay, toast } from './ui.js';
 
 // ------------------------------------------------------------------
@@ -23,7 +23,7 @@ const saveSettings = () => store.set('settings', settings);
 const audio = createAudio({ muted: settings.muted });
 const sfx = createSfx(audio);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const PCOL = [COLORS.mint, COLORS.violet, COLORS.amber, COLORS.cyan];
+const PCOL = PLAYER_COLORS;
 
 /** Vier Plätze; wer beitritt, bekommt eine Taste (code) oder spielt per Touch/Klick */
 const slots = [0, 1, 2, 3].map((i) => ({ i, joined: false, code: null, keyLabel: '', name: names[i], color: PCOL[i] }));
@@ -724,7 +724,7 @@ function frame(now) {
       const f = (elp % 600) / 600;
       const size = Math.min(SW, SH) * (0.42 - f * 0.12);
       sc.globalAlpha = 1 - f * 0.6;
-      sc.font = `800 ${size}px 'Sora Variable', Sora, system-ui, sans-serif`;
+      sc.font = `700 ${size}px 'Fredoka Variable', Fredoka, 'Sora Variable', system-ui, sans-serif`;
       sc.textAlign = 'center';
       sc.textBaseline = 'middle';
       sc.fillStyle = COLORS.ink;
@@ -876,7 +876,7 @@ const confetti = (() => {
     start(colors) {
       if (reduced) return;
       const w = window.innerWidth;
-      const pal = [...colors, ...colors, COLORS.ink, COLORS.amber];
+      const pal = [...colors, ...colors, COLORS.ink, COLORS.yellow, COLORS.pink];
       parts = Array.from({ length: 160 }, () => ({
         x: w / 2 + (Math.random() - 0.5) * w * 0.3,
         y: window.innerHeight * 0.35,

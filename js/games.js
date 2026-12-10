@@ -6,17 +6,22 @@
 //   result(s, ctx)          → { ranking: [[p,…],…], lines: {p: Text}, headline, records: [{key, value, p}] }
 // s.pad[p] = { text, tone, progress } steuert die Rückmeldung auf den Spielerfeldern.
 
+// Farbpalette „Arcade-Party“ (entspricht css/base.css und den Spielerfarben --p0…--p3 in css/style.css)
 export const COLORS = {
-  mint: '#3dffb5',
-  cyan: '#3cd7ff',
-  violet: '#8b6cff',
-  amber: '#ffc857',
-  danger: '#ff6b8b',
-  ink: '#e4f5ee',
-  muted: '#8aa39a',
-  faint: '#56695f',
-  void: '#05070a',
+  green: '#3ee07a', // Signalgrün – nur für „Grün!“ und die Zielmitte
+  yellow: '#ffd23f',
+  pink: '#ff4d8d',
+  sky: '#38b6ff',
+  orange: '#ff8c42',
+  lime: '#7ddb4e',
+  danger: '#ff4040',
+  ink: '#fff6ec',
+  muted: '#c3b3e2',
+  faint: '#8574a8',
+  void: '#140a2a',
 };
+/** Spielerfarben 1–4 (Wassermelone, Himmel, Mango, Limette) */
+export const PLAYER_COLORS = ['#ff5e9c', '#38b6ff', '#ffb020', '#7ddb4e'];
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const easeOut = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
@@ -25,7 +30,7 @@ const easeOut = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
 // Zeichenhelfer
 // ------------------------------------------------------------------
 function txt(c, s, x, y, size, color = COLORS.ink, weight = 700, align = 'center', font = 'display') {
-  c.font = `${weight} ${size}px ${font === 'mono' ? "'JetBrains Mono Variable', ui-monospace, monospace" : "'Sora Variable', Sora, system-ui, sans-serif"}`;
+  c.font = `${weight} ${size}px ${font === 'mono' ? "'JetBrains Mono Variable', ui-monospace, monospace" : "'Fredoka Variable', Fredoka, 'Sora Variable', system-ui, sans-serif"}`;
   c.fillStyle = color;
   c.textAlign = align;
   c.textBaseline = 'middle';
@@ -128,7 +133,7 @@ const gruen = {
     let decoy = null;
     if (rng() < 0.5) {
       const at = now + 800 + rng() * Math.max(300, planned - now - 1500);
-      decoy = { at, until: at + 450, color: rng() < 0.5 ? COLORS.amber : COLORS.violet };
+      decoy = { at, until: at + 450, color: rng() < 0.5 ? COLORS.yellow : COLORS.pink };
     }
     return { planned, greenAt: 0, decoy, out: Array(n).fill(false), time: Array(n).fill(null), pad: Array(n).fill(null) };
   },
@@ -165,17 +170,17 @@ const gruen = {
     if (s.greenAt) {
       const k = easeOut((t - s.greenAt) / 180);
       c.save();
-      c.shadowColor = COLORS.mint;
+      c.shadowColor = COLORS.green;
       c.shadowBlur = 60 * k;
-      disc(c, x, y, r * (0.9 + 0.1 * k), COLORS.mint);
+      disc(c, x, y, r * (0.9 + 0.1 * k), COLORS.green);
       c.restore();
-      txt(c, 'JETZT!', x, y, r * 0.38, '#02150d', 800);
+      txt(c, 'JETZT!', x, y, r * 0.38, '#04210f', 700);
     } else if (decoyOn) {
       disc(c, x, y, r, s.decoy.color);
     } else {
       const breathe = 0.5 + 0.5 * Math.sin(t / 380);
       disc(c, x, y, r, 'rgba(255,255,255,0.03)');
-      ring(c, x, y, r, rgba(COLORS.mint, 0.18 + breathe * 0.2), 3);
+      ring(c, x, y, r, rgba(COLORS.muted, 0.22 + breathe * 0.22), 3);
       txt(c, 'Warte …', x, y, r * 0.22, rgba(COLORS.ink, 0.5 + breathe * 0.3), 600);
     }
   },
@@ -234,8 +239,8 @@ const zeit = {
     if (vis < 1) {
       // Uhr ist weg: ruhiger Puls statt Zahlen
       const pulse = 0.5 + 0.5 * Math.sin(el / 260);
-      ring(c, x, y, size * 0.55 + pulse * 6, rgba(COLORS.cyan, (1 - vis) * (0.25 + pulse * 0.3)), 3);
-      txt(c, '?', x, y, size * 0.6, rgba(COLORS.cyan, (1 - vis) * 0.8), 700);
+      ring(c, x, y, size * 0.55 + pulse * 6, rgba(COLORS.sky, (1 - vis) * (0.25 + pulse * 0.3)), 3);
+      txt(c, '?', x, y, size * 0.6, rgba(COLORS.sky, (1 - vis) * 0.8), 700);
     }
   },
   result(s) {
@@ -289,14 +294,14 @@ const rakete = {
     const bottom = h * 0.88;
     // Ziellinie
     c.setLineDash([6, 8]);
-    c.strokeStyle = rgba(COLORS.mint, 0.35);
+    c.strokeStyle = rgba(COLORS.yellow, 0.4);
     c.lineWidth = 1.5;
     c.beginPath();
     c.moveTo(lanes[0].x, top);
     c.lineTo(lanes[lanes.length - 1].x + lanes[lanes.length - 1].w, top);
     c.stroke();
     c.setLineDash([]);
-    txt(c, 'ORBIT', lanes[0].x + 8, top - 12, 11, rgba(COLORS.mint, 0.6), 600, 'left', 'mono');
+    txt(c, 'ORBIT', lanes[0].x + 8, top - 12, 11, rgba(COLORS.yellow, 0.7), 600, 'left', 'mono');
     lanes.forEach((ln, p) => {
       const cx = ln.x + ln.w / 2;
       let k = s.fuel[p] / GOAL;
@@ -307,7 +312,7 @@ const rakete = {
       for (const q of s.parts) {
         if (q.p !== p) continue;
         const a = (t - q.born) / 600;
-        disc(c, cx + q.x * size, y + size * 1.3 + a * 60 * q.vy, size * 0.35 * (1 - a), rgba(COLORS.amber, 0.7 * (1 - a)));
+        disc(c, cx + q.x * size, y + size * 1.3 + a * 60 * q.vy, size * 0.35 * (1 - a), rgba(q.x > 0 ? COLORS.yellow : COLORS.orange, 0.75 * (1 - a)));
       }
       // Rakete
       c.save();
@@ -376,7 +381,7 @@ const ballon = {
     const k = clamp((t - s.t0) / s.dur, 0, 1);
     c.fillStyle = 'rgba(255,255,255,0.06)';
     c.fillRect(w * 0.1, 14, w * 0.8, 6);
-    c.fillStyle = k > 0.75 ? COLORS.danger : COLORS.mint;
+    c.fillStyle = k > 0.75 ? COLORS.danger : COLORS.yellow;
     c.fillRect(w * 0.1, 14, w * 0.8 * (1 - k), 6);
     lanes.forEach((ln, p) => {
       const cx = ln.x + ln.w / 2;
@@ -461,14 +466,14 @@ const ziel = {
     const by = h * 0.5;
     // Skala
     const g = c.createLinearGradient(bx, 0, bx + bw, 0);
-    g.addColorStop(0, rgba(COLORS.danger, 0.25));
-    g.addColorStop(0.42, rgba(COLORS.amber, 0.25));
-    g.addColorStop(0.5, rgba(COLORS.mint, 0.6));
-    g.addColorStop(0.58, rgba(COLORS.amber, 0.25));
-    g.addColorStop(1, rgba(COLORS.danger, 0.25));
+    g.addColorStop(0, rgba(COLORS.danger, 0.3));
+    g.addColorStop(0.42, rgba(COLORS.yellow, 0.3));
+    g.addColorStop(0.5, rgba(COLORS.green, 0.65));
+    g.addColorStop(0.58, rgba(COLORS.yellow, 0.3));
+    g.addColorStop(1, rgba(COLORS.danger, 0.3));
     c.fillStyle = g;
     c.fillRect(bx, by - 14, bw, 28);
-    c.fillStyle = COLORS.mint;
+    c.fillStyle = COLORS.green;
     c.fillRect(bx + bw * 0.485, by - 22, bw * 0.03, 44);
     for (let i = 0; i <= 20; i++) {
       c.fillStyle = 'rgba(255,255,255,0.18)';
@@ -512,7 +517,7 @@ const ziel = {
 // ------------------------------------------------------------------
 // 6 · Schnapp! – drücken, wenn zwei gleiche Symbole hintereinander kommen
 // ------------------------------------------------------------------
-const SYM_COLORS = [COLORS.mint, COLORS.cyan, COLORS.violet, COLORS.amber];
+const SYM_COLORS = [COLORS.pink, COLORS.sky, COLORS.yellow, COLORS.lime];
 const schnapp = {
   id: 'schnapp',
   name: 'Schnapp!',
@@ -597,12 +602,12 @@ const schnapp = {
     c.shadowBlur = 30;
     shape(c, cur.k, w * 0.55, h * 0.5, r * (0.7 + 0.3 * k), SYM_COLORS[cur.c]);
     c.restore();
-    if (s.claimed) txt(c, 'SCHNAPP!', w * 0.55, h * 0.5 + r * 1.35, Math.max(16, r * 0.28), COLORS.mint, 800);
+    if (s.claimed) txt(c, 'SCHNAPP!', w * 0.55, h * 0.5 + r * 1.35, Math.max(16, r * 0.28), COLORS.yellow, 700);
     // Fortschritt
     const total = s.seq.length;
     c.fillStyle = 'rgba(255,255,255,0.08)';
     c.fillRect(w * 0.2, h * 0.9, w * 0.6, 3);
-    c.fillStyle = COLORS.cyan;
+    c.fillStyle = COLORS.sky;
     c.fillRect(w * 0.2, h * 0.9, w * 0.6 * ((s.idx + 1) / total), 3);
   },
   result(s) {
@@ -618,10 +623,10 @@ const schnapp = {
 // 7 · Zählen – nur die gesuchten Dinge zählen
 // ------------------------------------------------------------------
 const TARGETS = [
-  { k: 5, name: 'Minzblätter', color: COLORS.mint },
-  { k: 4, name: 'Sterne', color: COLORS.amber },
-  { k: 0, name: 'Kreise', color: COLORS.cyan },
-  { k: 3, name: 'Rauten', color: COLORS.violet },
+  { k: 5, name: 'Minzblätter', color: COLORS.lime },
+  { k: 4, name: 'Sterne', color: COLORS.yellow },
+  { k: 0, name: 'Kreise', color: COLORS.sky },
+  { k: 3, name: 'Rauten', color: COLORS.pink },
 ];
 const zaehlen = {
   id: 'zaehlen',
@@ -741,12 +746,12 @@ const bombe = {
     const r = Math.min(h * 0.12, 46);
     if (s.boom) {
       const a = clamp((t - s.boom) / 900, 0, 1);
-      for (let i = 0; i < 3; i++) disc(c, x, y, r * (1 + a * (3 + i)), rgba(i ? COLORS.amber : COLORS.danger, (1 - a) * (0.6 - i * 0.15)));
+      for (let i = 0; i < 3; i++) disc(c, x, y, r * (1 + a * (3 + i)), rgba(i ? COLORS.yellow : COLORS.danger, (1 - a) * (0.6 - i * 0.15)));
       txt(c, 'BUMM!', x, y, r * 0.9, rgba(COLORS.ink, 1 - a * 0.6), 800);
       return;
     }
     // Bombe mit Lunte und Funken
-    disc(c, x, y, r, '#151c1f');
+    disc(c, x, y, r, '#221640');
     ring(c, x, y, r, rgba(COLORS.danger, 0.6 + 0.4 * Math.sin(t / 70)), 2.5);
     disc(c, x - r * 0.35, y - r * 0.35, r * 0.2, 'rgba(255,255,255,0.18)');
     c.strokeStyle = COLORS.muted;
@@ -757,7 +762,7 @@ const bombe = {
     c.stroke();
     for (let i = 0; i < 6; i++) {
       const a = t / 60 + i;
-      disc(c, x + r * 1.2 + Math.cos(a * 2.3) * 7, y - r * 1.3 + Math.sin(a * 3.1) * 7, 2.2, i % 2 ? COLORS.amber : '#fff');
+      disc(c, x + r * 1.2 + Math.cos(a * 2.3) * 7, y - r * 1.3 + Math.sin(a * 3.1) * 7, 2.2, i % 2 ? COLORS.yellow : '#fff');
     }
     // Pfeil zur nächsten Person
     if (fly >= 1) txt(c, '▼', lx(s.holder), h * 0.86, 18, COLORS.danger, 800);
@@ -775,7 +780,7 @@ export const GAMES = [gruen, zeit, rakete, ballon, ziel, schnapp, zaehlen, bombe
 export const gameById = (id) => GAMES.find((g) => g.id === id);
 
 /** Kleines Icon für Menü und Intro (gleiche Formen wie in den Spielen) */
-export function drawGlyph(c, id, x, y, r, color = COLORS.mint) {
+export function drawGlyph(c, id, x, y, r, color = COLORS.yellow) {
   c.save();
   if (id === 'gruen') {
     disc(c, x, y, r * 0.8, color);
@@ -798,7 +803,7 @@ export function drawGlyph(c, id, x, y, r, color = COLORS.mint) {
     c.lineTo(x - r * 0.4, y + r * 0.6);
     c.quadraticCurveTo(x - r * 0.55, y - r * 0.3, x, y - r);
     c.fill();
-    disc(c, x, y + r * 0.85, r * 0.18, COLORS.amber);
+    disc(c, x, y + r * 0.85, r * 0.18, COLORS.orange);
   } else if (id === 'ballon') {
     c.fillStyle = color;
     c.beginPath();
@@ -827,7 +832,7 @@ export function drawGlyph(c, id, x, y, r, color = COLORS.mint) {
     c.moveTo(x + r * 0.25, y - r * 0.4);
     c.quadraticCurveTo(x + r * 0.5, y - r * 0.9, x + r * 0.8, y - r * 0.75);
     c.stroke();
-    disc(c, x + r * 0.82, y - r * 0.78, r * 0.13, COLORS.amber);
+    disc(c, x + r * 0.82, y - r * 0.78, r * 0.13, COLORS.orange);
   }
   c.restore();
 }

@@ -54,14 +54,14 @@ Ideal sind zwei Personen am Handy oder bis zu vier an Tablet oder Laptop.
 - Zufall mit Seed: Die Regel im Intro (z. B. „nach 6 Sekunden“) und das echte Spiel verwenden dieselben Zufallswerte.
 - Ton per WebAudio-Synthese, jede Person hat eine eigene Tonhöhe
 - Rekorde, Namen und Einstellungen in `localStorage` (Präfix `fingerfertig:`)
-- Design, Farben und Schriften von [peppigminze.com](https://peppigminze.com)
+- Eigene Optik „Arcade-Party“: Nachtviolett mit Partylichtern, Sonnengelb und Pink, runde Schrift Fredoka für Logo, Überschriften und grosse Zahlen; Spielerfarben Wassermelone, Himmel, Mango und Limette
 - `prefers-reduced-motion`: kein Wackeln, kein Konfetti
 
 ## Struktur
 
 ```
 index.html        Bildschirme, Dialoge, Icons
-css/base.css      Design-Tokens der Hub-Seite
+css/base.css      Farbpalette (CSS-Variablen), Schriften, Bausteine
 css/style.css     Layout, Spielerfelder, Karten
 js/main.js        Lobby, Rundenablauf, Finale, Rekorde, Pause
 js/games.js       die acht Mini-Duelle + Zeichenhilfen + Punktelogik
