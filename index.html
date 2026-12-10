@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070A" />
+  <meta name="color-scheme" content="dark" />
+  <title>fingerfertig · Party-Game für 2–4</title>
+  <meta name="description" content="Lokales Party-Game für 2 bis 4 Personen an einem Gerät: ein Knopf pro Person, acht blitzschnelle Mini-Duelle. Läuft auf Handy, Tablet und Laptop." />
+  <meta property="og:title" content="fingerfertig · Party-Game für 2–4" />
+  <meta property="og:description" content="Ein Gerät, ein Knopf pro Person, acht blitzschnelle Mini-Duelle." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="preview.png" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preload" href="fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-mode="start">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.3a2.5 2.5 0 014.8.9c0 1.7-2.4 2.1-2.4 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="currentColor"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0V4zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M10 15h4l1 4H9l1-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-skip" viewBox="0 0 24 24"><path d="M6 6l8 6-8 6zM16 6h2v12h-2z" fill="currentColor"/></symbol>
+      <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 14 14"><path d="M12 2C7 2 3.6 4.6 3.2 9.6L2 11.5l1 .7 1.1-1.6C9.4 10.4 12 7 12 2z" fill="currentColor"/><path d="M4.6 9.6L9.5 4.7" stroke="#05070A" stroke-width=".9" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="atmo atmo-grid" aria-hidden="true"></div>
+  <div class="atmo atmo-scan" aria-hidden="true"></div>
+  <div class="atmo atmo-noise" aria-hidden="true"></div>
+  <noscript><p class="noscript">fingerfertig braucht JavaScript.</p></noscript>
+
+  <main id="app">
+    <!-- ======================= START ======================= -->
+    <section id="scr-start" class="screen" aria-labelledby="start-title">
+      <header class="topbar">
+        <a class="hub-link" href="https://peppigminze.com" aria-label="Zurück zu peppigminze.com"><svg class="leaf" aria-hidden="true"><use href="#i-leaf"/></svg>peppigminze.com</a>
+        <div class="topbar-actions">
+          <button class="icon-btn js-mute" type="button" aria-label="Ton aus"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+          <button class="icon-btn" type="button" data-open="help" aria-label="Anleitung"><svg aria-hidden="true"><use href="#i-help"/></svg></button>
+        </div>
+      </header>
+      <div class="hero">
+        <p class="label hero-kicker"><span class="pill"><span class="dot"></span>2–4 Personen</span><span>ein Gerät · ein Knopf pro Person</span></p>
+        <h1 id="start-title" class="logo">finger<span>fertig</span></h1>
+        <p class="tagline">Acht blitzschnelle Mini-Duelle für dich und deine Leute. Am Handy, Tablet oder Laptop, ohne Konto und ohne Internet.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg js-new" type="button"><svg width="16" height="16" aria-hidden="true"><use href="#i-play"/></svg>Spiel starten</button>
+          <button class="btn btn-ghost js-records" type="button"><svg width="16" height="16" aria-hidden="true"><use href="#i-trophy"/></svg>Rekorde</button>
+          <button class="btn btn-ghost" type="button" data-open="help">So geht's</button>
+        </div>
+      </div>
+      <ul class="game-strip" id="game-strip" aria-label="Die acht Mini-Duelle"></ul>
+      <footer class="foot label">Tipp: Zu zweit am Handy oder zu viert am Tablet, Laptop oder Fernseher mit Tastatur.</footer>
+    </section>
+
+    <!-- ======================= LOBBY ======================= -->
+    <section id="scr-lobby" class="screen with-pads" aria-labelledby="lobby-title" hidden>
+      <header class="topbar">
+        <button class="icon-btn" type="button" data-back aria-label="Zurück"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+        <h1 id="lobby-title" class="page-title">Wer spielt mit?</h1>
+        <button class="icon-btn js-mute" type="button" aria-label="Ton aus"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+      </header>
+      <p class="lead">Jede Person <strong>drückt eine eigene Taste</strong> oder <strong>tippt unten auf ein Feld</strong>. Damit spielt ihr dann jede Runde.</p>
+      <div class="players" id="players"></div>
+      <div class="lobby-start">
+        <button class="btn btn-primary btn-lg js-start" type="button" disabled>Los geht's</button>
+        <span class="label js-start-hint">Noch mindestens 2 Personen</span>
+      </div>
+      <div class="opts">
+        <div class="opt">
+          <span class="label">Runden</span>
+          <div class="seg" role="group" aria-label="Anzahl Runden" id="rounds-seg">
+            <button type="button" class="seg-btn" data-rounds="5" aria-pressed="false">5</button>
+            <button type="button" class="seg-btn" data-rounds="8" aria-pressed="true">8</button>
+            <button type="button" class="seg-btn" data-rounds="12" aria-pressed="false">12</button>
+          </div>
+        </div>
+        <div class="opt opt-games">
+          <span class="label">Mini-Duelle</span>
+          <div class="chips" id="game-chips" role="group" aria-label="Mini-Duelle auswählen"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= SPIEL ======================= -->
+    <section id="scr-play" class="screen-play with-pads" aria-label="Spiel" hidden>
+      <header class="play-top">
+        <button class="icon-btn js-pause" type="button" aria-label="Pause (Esc)"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+        <div class="play-title"><span class="label js-round">Runde 1 / 8</span><strong class="js-game-name">Grün!</strong></div>
+        <button class="icon-btn js-mute" type="button" aria-label="Ton aus"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+      </header>
+      <div class="stage-wrap" id="stage-wrap">
+        <canvas id="stage" aria-hidden="true"></canvas>
+        <div class="card-ov intro" id="intro" hidden>
+          <canvas class="intro-glyph" width="96" height="96" aria-hidden="true"></canvas>
+          <p class="label js-i-round">Runde 1 / 8</p>
+          <h2 class="intro-name js-i-name">Grün!</h2>
+          <p class="intro-rule js-i-rule"></p>
+          <div class="ready" aria-live="polite"><span class="label">Bereit? Drückt euren Knopf.</span><div class="ready-dots js-i-ready"></div></div>
+          <div class="intro-bar"><span class="js-i-bar"></span></div>
+        </div>
+        <div class="card-ov result" id="result" hidden>
+          <p class="label js-r-game">Grün!</p>
+          <h2 class="result-head js-r-head"></h2>
+          <ol class="rank js-r-rank"></ol>
+          <p class="result-rec js-r-rec" hidden></p>
+          <div class="result-foot">
+            <span class="label js-r-hint">Alle drücken für die nächste Runde</span>
+            <button class="btn btn-ghost btn-sm js-r-next" type="button">Weiter</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= FINALE ======================= -->
+    <section id="scr-final" class="screen" aria-labelledby="final-title" hidden>
+      <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+      <header class="topbar">
+        <span class="label">Spielende</span>
+        <button class="icon-btn js-mute" type="button" aria-label="Ton aus"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+      </header>
+      <h1 id="final-title" class="final-title js-f-title">Minze gewinnt!</h1>
+      <div class="podium js-f-podium"></div>
+      <ol class="final-list js-f-list"></ol>
+      <div class="highlights js-f-high"></div>
+      <div class="final-actions">
+        <button class="btn btn-primary btn-lg js-rematch" type="button"><svg width="16" height="16" aria-hidden="true"><use href="#i-restart"/></svg>Revanche</button>
+        <button class="btn btn-ghost js-to-lobby" type="button">Spieler ändern</button>
+        <button class="btn btn-ghost js-to-start" type="button">Menü</button>
+      </div>
+    </section>
+
+    <!-- ======================= REKORDE ======================= -->
+    <section id="scr-records" class="screen" aria-labelledby="records-title" hidden>
+      <header class="topbar">
+        <button class="icon-btn" type="button" data-back aria-label="Zurück"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+        <h1 id="records-title" class="page-title">Rekorde</h1>
+        <button class="icon-btn js-mute" type="button" aria-label="Ton aus"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+      </header>
+      <p class="lead">Die Bestwerte aus allen Runden auf diesem Gerät.</p>
+      <div class="records" id="records-list"></div>
+      <p class="label js-stats"></p>
+      <button class="btn btn-danger btn-sm js-reset-records" type="button">Rekorde löschen</button>
+    </section>
+  </main>
+
+  <!-- Spielerfelder (Lobby + Spiel) -->
+  <div class="pads" id="pads" role="group" aria-label="Spielerknöpfe"></div>
+
+  <!-- ======================= OVERLAYS ======================= -->
+  <div class="overlay" id="ov-pause" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="panel glass hud">
+      <p class="label">Kurz durchatmen</p>
+      <h2 id="pause-title" class="panel-title">Pause</h2>
+      <p class="muted">Beim Weiterspielen beginnt die aktuelle Runde neu, damit es fair bleibt.</p>
+      <div class="panel-actions">
+        <button class="btn btn-primary" type="button" data-autofocus data-act="resume"><svg width="16" height="16" aria-hidden="true"><use href="#i-play"/></svg>Weiter</button>
+        <button class="btn btn-ghost" type="button" data-act="skip"><svg width="16" height="16" aria-hidden="true"><use href="#i-skip"/></svg>Runde überspringen</button>
+        <button class="btn btn-ghost" type="button" data-act="help">Anleitung</button>
+        <button class="btn btn-ghost" type="button" data-act="end">Spiel beenden</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-help" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="panel glass hud wide">
+      <button class="icon-btn panel-close" type="button" data-close aria-label="Schliessen"><svg aria-hidden="true"><use href="#i-cross"/></svg></button>
+      <p class="label">Anleitung</p>
+      <h2 id="help-title" class="panel-title">So geht fingerfertig</h2>
+      <div class="help">
+        <section>
+          <h3>Ablauf</h3>
+          <ol class="steps">
+            <li><strong>Mitspielen:</strong> Jede Person drückt eine eigene Taste (z. B. A, L, Leertaste, ↑) oder tippt auf ein Feld unten am Bildschirm.</li>
+            <li><strong>Runde:</strong> Vor jedem Duell erscheint die Regel. Wenn alle ihren Knopf drücken, startet der Countdown sofort.</li>
+            <li><strong>Punkte:</strong> Der erste Platz bekommt so viele Punkte, wie es Gegner gibt, danach absteigend. Wer ausscheidet, bekommt nichts.</li>
+            <li><strong>Sieg:</strong> Nach der letzten Runde gewinnt, wer die meisten Punkte hat. Bestwerte landen bei den Rekorden.</li>
+          </ol>
+        </section>
+        <section>
+          <h3>Die acht Mini-Duelle</h3>
+          <ul class="help-games" id="help-games"></ul>
+        </section>
+        <section>
+          <h3>Steuerung</h3>
+          <ul class="keys">
+            <li><span>Eigene Taste / Feld</span><span>dein Knopf für alle Duelle</span></li>
+            <li><span class="mono">Esc</span><span>Pause</span></li>
+            <li><span class="mono">Enter</span><span>in der Lobby: Spiel starten</span></li>
+          </ul>
+          <p class="muted">Ideal sind zwei Personen an einem Handy oder bis zu vier an Tablet oder Laptop. Gedrückt gehaltene Tasten zählen nur einmal.</p>
+        </section>
+      </div>
+      <div class="panel-actions">
+        <button class="btn btn-primary" type="button" data-close data-autofocus>Alles klar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-name" hidden role="dialog" aria-modal="true" aria-labelledby="name-title">
+    <form class="panel glass hud" id="name-form">
+      <p class="label">Spieler</p>
+      <h2 id="name-title" class="panel-title">Name ändern</h2>
+      <label class="field"><span class="sr-only">Name</span><input id="name-input" maxlength="14" autocomplete="off" spellcheck="false" data-autofocus /></label>
+      <div class="panel-actions">
+        <button class="btn btn-primary" type="submit">Speichern</button>
+        <button class="btn btn-ghost" type="button" data-close>Abbrechen</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "fingerfertig",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Lokales Party-Game für 2–4 Personen an einem Gerät – ohne Abhängigkeiten, ohne Build.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "python3 -m http.server 8080"
+  }
+}
