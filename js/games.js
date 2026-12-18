@@ -17,7 +17,7 @@ export const COLORS = {
   danger: '#ff4040',
   ink: '#fff6ec',
   muted: '#c3b3e2',
-  faint: '#8574a8',
+  faint: '#9c8fb9',
   void: '#140a2a',
 };
 /** Spielerfarben 1–4 (Wassermelone, Himmel, Mango, Limette) */
